@@ -20,7 +20,7 @@ The complete dataset (CSV + Excel, base + jurimetric-coded) is available at four
 ### Zenodo *(primary archive)*
 **DOI:** `10.5281/zenodo.19836413`  
 **URL:** https://doi.org/10.5281/zenodo.19836413  
-Version-controlled, citable. Best for academic citation.
+Version-controlled, citable. Best for academic citation. Current release: **v0.3.0**.
 
 ### Harvard Dataverse
 **DOI:** `10.7910/DVN/C9PEFS`  
@@ -40,4 +40,13 @@ Open, no login required.
 
 ## Cite As
 
-> Klaus, C. (2026). *Global Water Law Judicial Decisions Dataset* (v1.0). Zenodo. https://doi.org/10.5281/zenodo.19836413
+> Klaus, C. (2026). *Global Water Law Judicial Decisions Dataset* (v0.3.0). Zenodo. https://doi.org/10.5281/zenodo.19836413
+
+---
+
+## Other places
+
+- **Source code and scrapers:** https://github.com/jrklaus8/water-law-dataset (also on PyPI as `water-law-dataset`)
+- **Interactive dashboard:** https://jrklaus8.github.io/water-law-dataset/
+- **Systematic review Atlas (interactive, preliminary):** https://jrklaus8.github.io/water-law-dataset/atlas/
+- **Systematic review files:** not deposited in any of the four archives above; they are in the `legal-last-mile-systematic-review/` folder of the GitHub repository (see [[Systematic Review]]). The source PDFs are not redistributed.

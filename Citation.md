@@ -2,7 +2,7 @@
 
 ## Primary Citation (Zenodo)
 
-> Klaus, C. (2026). *Global Water Law Judicial Decisions Dataset* (v1.0). Zenodo. https://doi.org/10.5281/zenodo.19836413
+> Klaus, C. (2026). *Global Water Law Judicial Decisions Dataset* (v0.3.1). Zenodo. https://doi.org/10.5281/zenodo.19836413
 
 ### BibTeX
 ```bibtex
@@ -10,6 +10,7 @@
   author    = {Klaus, Claudio},
   title     = {Global Water Law Judicial Decisions Dataset (2016--2026)},
   year      = {2026},
+  version   = {0.3.1},
   publisher = {Zenodo},
   doi       = {10.5281/zenodo.19836413},
   url       = {https://doi.org/10.5281/zenodo.19836413}
@@ -33,6 +34,16 @@
 If you use the scrapers or coding engine specifically:
 
 > Klaus, C. (2026). *water-law-dataset: Scrapers and jurimetric coding engine for the Global Water Law Dataset* [Software]. GitHub. https://github.com/jrklaus8/water-law-dataset
+
+---
+
+## Citing the Systematic Review (interim)
+
+The systematic review has **no DOI** and is an interim, preliminary release. If you cite it, name the release and say that it is AI-assisted and only partly human-verified:
+
+> Klaus, C. (2026). *The Legal Last Mile: An AI-Assisted Systematic Review of Legal and Administrative Barriers to Water and Sanitation Access — Protocol, Screening Database, and Evidence Base* (interim release 0.2.0-interim, 14 October 2026) [Dataset]. GitHub. https://github.com/jrklaus8/water-law-dataset (folder `legal-last-mile-systematic-review/`)
+
+The interactive results are at https://jrklaus8.github.io/water-law-dataset/atlas/. Never treat any count or figure from the interim release as final; check the review's `CHANGELOG.md` for the version you cite. Each release of the review folder also carries its own `CITATION.cff`.
 
 ---
 

@@ -1,101 +1,75 @@
 # Jurimetric Coding
 
-The dataset includes seven jurimetric variables coded via the `jurimetric_coding.py` engine using regex pattern matching across Portuguese, English, Dutch, and French.
+The dataset includes seven jurimetric variables coded by the `utils/jurimetric_coding.py` engine (**version 2.0**, with the **v0.3.0 residual fix**) using regular-expression pattern matching across Portuguese, English, Dutch and French. All figures below are for dataset **v0.3.0** (83,596 decisions: Brazil 11,724 · Netherlands 68,654 · Canada 3,218). Full country tables are on [[Key Findings]]; the audit behind the v0.3.0 engine is on [[Validation]].
 
 ---
 
 ## Variables
 
-### 1. `hr_language` — Human Rights / Right-to-Water Framing
+### 1. `hr_language` — Human rights / right-to-water framing
 
-**Definition:** Whether the decision invokes a human rights or right-to-water framing — i.e., treats water access as a fundamental right rather than a commercial service dispute.
+**Definition:** whether the decision treats water access as a fundamental right rather than a commercial service dispute.
+**Coded from:** the case summary (`inhoudsindicatie` / `ementa`) only, to avoid false positives from procedural metadata.
 
-**Coded from:** Case summary (`inhoudsindicatie` / `ementa`) only — to avoid false positives from procedural metadata.
-
-**Results:**
-| Country | HR Language | % |
+| Country | HR language | % |
 |---------|-------------|---|
-| Brazil | 226 / 11,724 | 1.9% |
+| Brazil | 226 / 11,724 | 1.93% |
 | Canada | 0 / 3,218 | 0.0% |
-| Netherlands | 0 / 18,569 | 0.0% |
+| Netherlands | 0 / 68,654 | 0.0% |
 
----
+HR language is 0.0% in the Brazilian informal-settlement decisions specifically.
 
-### 2. `sust_language` — Sustainability Framing
+### 2. `sust_language` — Sustainability framing
 
-**Definition:** Whether the decision invokes sustainability, environmental protection, or intergenerational equity language.
+**Definition:** whether the decision invokes sustainability, environmental protection or intergenerational equity language. Coded from the case summary only. (The count of 193 cases reported for the earlier release has not been recomputed in the v0.3.0 documents; recompute it from the coded CSV if you need it.)
 
-**Results:** 193 cases (0.6% of total), almost exclusively Brazilian.
+### 3. `governance_cat` — Governance category (21 values)
 
----
+**Definition:** the primary dispute type. Nineteen substantive categories are matched by patterns, plus two residual values:
 
-### 3. `governance_cat` — Governance Category
+| Group | Categories |
+|-------|-----------|
+| Household service | `tariff_dispute`, `connection_refusal`, `informal_settlement`, `pipe_leak_damage`, `water_theft_fraud`, `water_quality`, `sanitation_sewage`, `water_infrastructure_contract` |
+| Resource and infrastructure governance | `groundwater`, `riparian_waterway`, `irrigation_agricultural`, `fisheries_water`, `hydroelectric_dam`, `regulatory_permit` |
+| Environment, flood and planning | `environmental_protection`, `flooding`, `flood_protection`, `spatial_planning_water`, `waterboard_governance` |
+| Residual | `other_water` (water vocabulary present but no specific category — the **genuine residual**, 6,904 decisions or 8.3%), `not_water_related` (no substantive water vocabulary — 67,703 decisions or 81.0%) |
 
-**Definition:** The primary dispute type in the case.
+The thesis-critical categories are `tariff_dispute`, `connection_refusal` and `informal_settlement`.
 
-| Category | Description | Count | % |
-|----------|-------------|-------|---|
-| `tariff_dispute` | Billing/tariff challenge | 5,634 | 16.8% |
-| `connection_refusal` | Utility refused connection | 1,163 | 3.5% |
-| `sanitation_sewage` | Sewage/sanitation infrastructure | 305 | 0.9% |
-| `regulatory_permit` | Licensing/permit dispute | 185 | 0.6% |
-| `informal_settlement` | Irregular/informal settlement | 96 | 0.3% |
-| `irrigation_agricultural` | Agricultural water use | 83 | 0.2% |
-| `riparian_waterway` | Waterway/river rights | 79 | 0.2% |
-| `hydroelectric_dam` | Dam/hydroelectric dispute | 72 | 0.2% |
-| `water_quality` | Contamination/quality | 66 | 0.2% |
-| `flooding` | Flooding/drainage | 62 | 0.2% |
-| `groundwater` | Groundwater/wells | 20 | 0.1% |
-| `other_water` | Other water-related | 25,746 | 76.8% |
+### 4. `win_loss` — Litigation outcome *(Brazil only)*
 
----
+**Definition:** whether the household/user or the utility won.
 
-### 4. `win_loss` — Litigation Outcome *(Brazil only)*
+| Outcome | Count | % of coded |
+|---------|-------|-----------|
+| `user_wins` | 1,400 | 31.2% |
+| `utility_wins` | 1,165 | 26.0% |
+| `mixed` | 1,916 | 42.8% |
+| `unclear` / not coded | ~7,243 | — |
 
-**Definition:** Whether the household/user or the utility won the case.
-
-| Outcome | Count |
-|---------|-------|
-| `user_wins` | 629 |
-| `utility_wins` | 1,476 |
-| `mixed` | 511 |
-| `unclear` | 9,108 |
-
-> Note: High "unclear" count reflects TJDFT's Elasticsearch output, which often lacks outcome language in the summary field.
-
----
+Win/loss coding covers 4,481 decisions. It is unavailable where outcome language is non-standard, especially for TJDFT (Brasília), which uses administrative-docket framing. By thesis-critical category: tariff dispute 18.4% user wins (n = 5,689), connection refusal 17.3% (n = 1,275), **informal settlement 0.0% (n = 88)**. The coding is AI-assisted and only partly validated; the Netherlands and Canada carry no outcome coding.
 
 ### 5. `mp_involvement` — Ministério Público *(Brazil only)*
 
-**Definition:** Whether the case involves the Ministério Público acting as a public interest litigant.
+Whether the Ministério Público acts as a public-interest litigant: 427 cases (3.6% of Brazilian cases).
 
-**Result:** 427 cases (3.6% of Brazilian cases).
+### 6. `indigenous_water` — Indigenous / First Nations water rights
 
----
+**Result in v0.3.0: 0 cases.** This is almost certainly an undercount caused by keyword coding on title-only CanLII records (86.9% of Canadian records are title-only), not evidence that no such disputes exist.
 
-### 6. `indigenous_water` — Indigenous/First Nations Water Rights
+### 7. `public_interest` — Collective / public-interest framing
 
-**Definition:** Whether the case involves Indigenous or First Nations water rights.
-
-**Result:** 1 case (Canada, as expected).
+Whether the case is framed as a collective action or public-interest matter (class action, diffuse rights): 1,616 Brazilian cases (13.8%).
 
 ---
 
-### 7. `public_interest` — Collective/Public Interest Framing
+## Coding engine
 
-**Definition:** Whether the case is framed as a collective action or public interest matter (class action, diffuse rights, etc.).
+- **Text scope:** human-rights and sustainability patterns are applied to the summary only; governance patterns are applied to all text fields.
+- **Languages:** Portuguese (`[aáàâã]gua`, `abastecimento`), English (`water supply`, `right to water`), Dutch (`waterlevering`, `drinkwater`), French (`eau`, `fourniture`).
+- **False-positive control (v0.3.0):** every decision is checked for substantive water vocabulary in its title or summary; decisions without any are coded `not_water_related`. Three Brazil rescue patterns (tariff, connection, pipe damage) recover cases the main regexes missed.
+- **Early finding that shaped the design:** restricting the human-rights and sustainability variables to summary text was necessary after early tests found over 98% false positives from `legal_area = "Direito à Água / Saneamento"`, a court classification label rather than rights framing.
 
-**Result:** 1,616 cases (4.8% of total).
+See the [source code](https://github.com/jrklaus8/water-law-dataset/blob/main/utils/jurimetric_coding.py) for every pattern.
 
----
-
-## Coding Engine
-
-The coding engine (`utils/jurimetric_coding.py`) uses:
-
-- **Text scope:** HR/sust patterns applied to summary only; governance patterns applied to all text fields
-- **Language coverage:** Portuguese (`[aáàâã]gua`, `abastecimento`, etc.), English (`water supply`, `right to water`), Dutch (`waterlevering`, `drinkwater`), French (`eau`, `fourniture`)
-- **Pattern count:** ~120 regex patterns across all 7 variables
-- **False positive control:** The HR/sust variables were restricted to summary-only text after early tests found 98%+ false positive rates from `legal_area = "Direito à Água / Saneamento"`
-
-See the [source code](https://github.com/jrklaus8/water-law-dataset/blob/main/utils/jurimetric_coding.py) for all patterns.
+> **Separate from the systematic review.** The systematic review ([[Systematic Review]]) codes studies, not court decisions, with its own 92-field extraction codebook and a two-column direction coding (raw sign and substantive direction). The two coding schemes are independent.
